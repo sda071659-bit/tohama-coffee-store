@@ -1,0 +1,21 @@
+# Dependencies & build outputs
+node_modules/
+code/node_modules/
+code/dist/
+code/dist-admin/
+code/.vite/
+*.log
+
+# Environment secrets (NEVER commit .env files)
+.env
+.env.*
+!.env.example
+code/.env
+code/.env.*
+!code/.env.example
+
+# Local backups & customer data
+backup/
+data/orders.json
+data/favorites.json
+data/_recycle-bin/

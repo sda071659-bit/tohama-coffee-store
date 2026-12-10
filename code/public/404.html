@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>بن تهامة – TOHAMA COFFEE</title>
+    <script>
+      (function () {
+        var path = window.location.pathname || '/'
+        var ghBase = '/tohama-coffee-store/'
+        var base = path.indexOf(ghBase) === 0 ? ghBase : '/'
+        var route = path.indexOf(base) === 0 ? '/' + path.slice(base.length) : '/'
+        var search = window.location.search || ''
+        var hash = window.location.hash || ''
+        if (hash && hash.indexOf('#/') === 0) {
+          window.location.replace(base + hash)
+        } else {
+          window.location.replace(base + '#' + route + search)
+        }
+      })()
+    </script>
+  </head>
+  <body></body>
+</html>

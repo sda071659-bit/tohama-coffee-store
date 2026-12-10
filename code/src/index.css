@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Amazon-style palette */
+  --color-bg: 234 237 237;          /* #EAEDED light gray page background */
+  --color-primary: 19 25 33;        /* #131921 navy */
+  --color-secondary: 255 153 0;     /* #FF9900 orange */
+
+  --navy: #131921;
+  --navy2: #232F3E;
+  --orange: #FF9900;
+  --yellow: #FFD814;
+  --page: #EAEDED;
+  --link: #0066c0;
+  --price: #B12704;
+}
+
+html,
+body {
+  background-color: rgb(var(--color-bg));
+}
+
+body {
+  font-family: 'IBM Plex Sans Arabic', 'Tajawal', system-ui, -apple-system, sans-serif;
+  color: #0F1111;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Tajawal', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+}
+
+/* Amazon-ish thin scrollbar for horizontal rails */
+.rail {
+  scrollbar-width: thin;
+  scrollbar-color: #b8bcc0 transparent;
+}
+.rail::-webkit-scrollbar {
+  height: 6px;
+}
+.rail::-webkit-scrollbar-thumb {
+  background: #b8bcc0;
+  border-radius: 999px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* The Amazon orange action gradient */
+.btn-orange {
+  background: linear-gradient(180deg, #ffb64d 0%, #ff9900 62%, #e88b00 100%);
+  border: 1px solid #d98b00;
+}
+.btn-orange:active {
+  background: linear-gradient(180deg, #f0a63f 0%, #ef8e00 100%);
+}
+
+.btn-yellow {
+  background: linear-gradient(180deg, #ffe86b 0%, #ffd814 60%, #f2cb00 100%);
+  border: 1px solid #e0bb00;
+}
+.btn-yellow:active {
+  background: linear-gradient(180deg, #f5dd5c 0%, #ecc900 100%);
+}
+
+.card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(15, 17, 17, 0.09), 0 1px 2px rgba(15, 17, 17, 0.06);
+}
+
+.link-blue {
+  color: var(--link);
+}
+.link-blue:hover {
+  color: #c45500;
+  text-decoration: underline;
+}
+
+/* staggered entrance */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise {
+  animation: riseIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #e6e9ea 25%, #f2f4f5 37%, #e6e9ea 63%);
+  background-size: 800px 100%;
+  animation: shimmer 1.3s linear infinite;
+}
